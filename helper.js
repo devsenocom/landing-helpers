@@ -31,7 +31,8 @@ const AppConfig = (() => {
     "sdi": "sex_drive_isekai",
     "ob": "desire_empire",
     "lf_enjoylix": "lust_frontiers_enjoylix",
-    "de": "desire_empire"
+    "de": "desire_empire",
+    "lg-enjoylix": "lust_goddess"
   };
 
   const URL_CONFIG = {

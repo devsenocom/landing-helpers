@@ -55,7 +55,8 @@
       "sdi": "sex_drive_isekai",
       "ob": "desire_empire",
       "lf_enjoylix": "lust_frontiers_enjoylix",
-      "de": "desire_empire"
+      "de": "desire_empire",
+      "lg-enjoylix": "lust_goddess"
     };
 
     // attribution_project — the project slug used in analytics (the same one as in analytics_url).
