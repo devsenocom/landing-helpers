@@ -673,9 +673,10 @@
 
       NavigationManager.cleanUrl();
 
-    // External visit counters (counter.dev, Yandex.Metrika) are disabled.
-    // AnalyticsService.injectVisitCounter();
-    // AnalyticsService.injectYandexMetrika();
+      // Visit tracking is delegated to an external service (counter.dev)
+      // instead of our own ingest, to avoid the load it was generating.
+      AnalyticsService.injectVisitCounter();
+      AnalyticsService.injectYandexMetrika();
 
       // --- 4. Custom Events ---
       const trackEvent = (eventName) => {
