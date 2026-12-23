@@ -632,10 +632,9 @@ const initApp = async () => {
 
     NavigationManager.cleanUrl();
 
-    // Visit tracking is delegated to an external service (counter.dev)
-    // instead of our own ingest, to avoid the load it was generating.
-    AnalyticsService.injectVisitCounter();
-    AnalyticsService.injectYandexMetrika();
+    // External visit counters (counter.dev, Yandex.Metrika) are disabled.
+    // AnalyticsService.injectVisitCounter();
+    // AnalyticsService.injectYandexMetrika();
 
     // --- 4. Define Core Redirect Action ---
     const executeRedirect = (triggerSource) => {
