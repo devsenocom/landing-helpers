@@ -346,10 +346,22 @@ const initApp = async () => {
 
     NavigationManager.cleanUrl();
 
-    // Visit tracking is delegated to an external service (counter.dev)
-    // instead of our own ingest, to avoid the load it was generating.
-    AnalyticsService.injectVisitCounter();
-    AnalyticsService.injectYandexMetrika();
+    // External visit counters (counter.dev, Yandex.Metrika) are disabled.
+    // AnalyticsService.injectVisitCounter();
+    // AnalyticsService.injectYandexMetrika();
+
+    // Opt-in visit tracking: a project with "track_visits": true in
+    // projects.json reports every page load to our own ingest (analytics_url).
+    // Off by default — it was turned off globally because of the ingest load.
+    if (config.track_visits === true) {
+      AnalyticsService.send(
+        config.analytics_url,
+        originalReferrer,
+        "visit",
+        originalUrl,
+        utmFull,
+      );
+    }
 
     // --- 4. Define Core Redirect Action ---
     const executeRedirect = (triggerSource) => {

@@ -111,6 +111,15 @@ function validate(data) {
     if (project.icons !== undefined && !Array.isArray(project.icons)) {
       errors.push(`project "${name}".icons must be an array`);
     }
+
+    // The helpers test `=== true`, so "true" (a string) would silently do
+    // nothing. Reject it instead of letting a project look opted in.
+    if (
+      project.track_visits !== undefined &&
+      typeof project.track_visits !== "boolean"
+    ) {
+      errors.push(`project "${name}".track_visits must be true or false`);
+    }
   }
 
   const unreachable = Object.keys(projects).filter(

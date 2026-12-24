@@ -205,7 +205,8 @@
           "sizes": "16x16"
         }
       ],
-      "attribution_project": "laguna_rosa"
+      "attribution_project": "laguna_rosa",
+      "track_visits": true
     },
     "lyssa": {
       "title": "Lyssa",

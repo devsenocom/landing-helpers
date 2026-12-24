@@ -387,10 +387,28 @@
 
       NavigationManager.cleanUrl();
 
-      // Visit tracking is delegated to an external service (counter.dev)
-      // instead of our own ingest, to avoid the load it was generating.
-      AnalyticsService.injectVisitCounter();
-      AnalyticsService.injectYandexMetrika();
+      // External visit counters (counter.dev, Yandex.Metrika) are disabled.
+      // AnalyticsService.injectVisitCounter();
+      // AnalyticsService.injectYandexMetrika();
+
+      // Visit tracking in our own ingest (analytics_url). Sent once per page
+      // load when either:
+      //  - the project opts in with "track_visits": true in projects.json, or
+      //  - the landing is a fast-redirect one (<body data-auto-redirect>):
+      //    there the visit is the denominator for "how many landed here" vs
+      //    how many custom events reached the table, so it is always on.
+      //    Fired up front (before any redirect delay) so a bounce during the
+      //    wait is still counted.
+      const autoRedirect = document.body.hasAttribute("data-auto-redirect");
+      if (config.track_visits === true || autoRedirect) {
+        AnalyticsService.send(
+          config.analytics_url,
+          originalReferrer,
+          "visit",
+          originalUrl,
+          utmFull,
+        );
+      }
 
       // --- 4. Custom Events ---
       const trackEvent = (eventName) => {
@@ -479,25 +497,13 @@
       //    An optional <body data-redirect-delay="800"> waits that many
       //    milliseconds before leaving (e.g. to let a "redirecting" screen
       //    paint); it defaults to 0.
-      if (document.body.hasAttribute("data-auto-redirect")) {
+      if (autoRedirect) {
         const rawDelay = parseInt(
           document.body.getAttribute("data-redirect-delay"),
           10,
         );
         const delay = Number.isFinite(rawDelay) && rawDelay > 0 ? rawDelay : 0;
         console.log(`⏩ Auto-redirect enabled (delay: ${delay}ms)`);
-
-        // Count the page load in our own ingest so we can compare "how many
-        // landed here" against the custom events that actually reach the
-        // table. Fired up front (before the delay) so a bounce during the
-        // wait is still counted; counter.dev keeps running in parallel.
-        AnalyticsService.send(
-          config.analytics_url,
-          originalReferrer,
-          "visit",
-          originalUrl,
-          utmFull,
-        );
 
         if (delay > 0) {
           setTimeout(() => executeRedirect("auto"), delay);
