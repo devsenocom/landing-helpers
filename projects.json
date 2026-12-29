@@ -96,7 +96,8 @@
           "sizes": "16x16"
         }
       ],
-      "attribution_project": "adult_lyssa"
+      "attribution_project": "adult_lyssa",
+      "track_visits": true
     },
     "lust_goddess_enjoylix": {
       "game_url": "https://enjoylix.com/api/v1/games/aw/conversion?insta_reg=true",
